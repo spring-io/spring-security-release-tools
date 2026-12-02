@@ -76,7 +76,7 @@ jobs:
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git commit -am "Release $VERSION"
       - name: Build
-        uses: spring-io/spring-security-actions/build@3d12f90253904da59a24c22b96c2cd0d6cec739a # 0.0.37
+        uses: spring-io/spring-security-actions/build@761f68fed761474f62aff14a5be7652c2c3d3c51 # 0.0.39
         env:
           DEVELOCITY_ACCESS_KEY: ${{ secrets.DEVELOCITY_ACCESS_KEY }}
           ORG_GRADLE_PROJECT_signingKey: ${{ secrets.GPG_PRIVATE_KEY }}
