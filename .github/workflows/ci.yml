@@ -44,7 +44,7 @@ jobs:
           version: ${{ steps.version.outputs.version }}
       - name: Deploy Artifacts
         if: steps.version.outputs.snapshot == 'true'
-        uses: spring-io/spring-security-actions/ensure-artifacts@3d12f90253904da59a24c22b96c2cd0d6cec739a # 0.0.37
+        uses: spring-io/spring-security-actions/ensure-artifacts@761f68fed761474f62aff14a5be7652c2c3d3c51 # 0.0.39
         with:
           version: ${{ steps.version.outputs.version }}
           username: ${{ secrets.ARTIFACTORY_USERNAME }}
