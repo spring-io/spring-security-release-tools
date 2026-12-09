@@ -29,7 +29,7 @@ jobs:
         uses: spring-io/spring-release-actions/compute-version@967a8de4659c4273a82bcb098d73c2330c015254 # 0.0.9
       - name: Build
         if: steps.version.outputs.snapshot == 'true'
-        uses: spring-io/spring-security-actions/build@761f68fed761474f62aff14a5be7652c2c3d3c51 # 0.0.39
+        uses: spring-io/spring-security-actions/build@cb98f8fd37991dac91f7ebfd10b803647131c083 # 0.0.40
         env:
           DEVELOCITY_ACCESS_KEY: ${{ secrets.DEVELOCITY_ACCESS_KEY }}
           ORG_GRADLE_PROJECT_signingKey: ${{ secrets.GPG_PRIVATE_KEY }}
