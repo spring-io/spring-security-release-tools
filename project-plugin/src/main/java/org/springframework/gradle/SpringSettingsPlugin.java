@@ -16,9 +16,12 @@
 
 package org.springframework.gradle;
 
+import io.spring.gradle.conventions.settings.ConventionsSettingsPlugin;
+import io.spring.gradle.conventions.settings.SpringConventionsExtension;
 import org.gradle.api.Plugin;
 import org.gradle.api.initialization.Settings;
 import org.gradle.api.plugins.PluginManager;
+import org.gradle.api.provider.Provider;
 
 import org.springframework.gradle.develocity.DevelocityPlugin;
 
@@ -37,6 +40,28 @@ public class SpringSettingsPlugin implements Plugin<Settings> {
 	public void apply(Settings settings) {
 		PluginManager pluginManager = settings.getPluginManager();
 		pluginManager.apply(DevelocityPlugin.class);
+		pluginManager.apply(ConventionsSettingsPlugin.class);
+		configureConventionDefaults(settings);
+	}
+
+	/**
+	 * Defaults the {@code spring} settings extension to the values Spring Security's
+	 * projects have always used: the {@code spring-projects} GitHub organization and the
+	 * root project's name as the project identifier. The {@code ossRepoOwner} and
+	 * {@code ossRepoName} properties are honored. An explicit {@code spring { }} block in
+	 * {@code settings.gradle} takes precedence.
+	 */
+	private void configureConventionDefaults(Settings settings) {
+		SpringConventionsExtension spring = settings.getExtensions().getByType(SpringConventionsExtension.class);
+		// The root project name is only known once settings.gradle has been evaluated
+		Provider<String> ossRepoName = settings.getProviders()
+			.gradleProperty("ossRepoName")
+			.orElse(settings.getProviders().provider(() -> settings.getRootProject().getName()));
+		spring.getProjectIdentifier().convention(ossRepoName);
+		spring.getGitHub().getOssRepository().convention(ossRepoName);
+		spring.getGitHub()
+			.getOrganization()
+			.convention(settings.getProviders().gradleProperty("ossRepoOwner").orElse("spring-projects"));
 	}
 
 }

@@ -16,13 +16,20 @@
 
 package org.springframework.gradle;
 
+import io.spring.gradle.conventions.settings.ConventionsSettingsPlugin;
+import io.spring.gradle.conventions.settings.SpringConventionsExtension;
+import org.gradle.api.Project;
+import org.gradle.api.initialization.ProjectDescriptor;
 import org.gradle.api.initialization.Settings;
+import org.gradle.api.plugins.ExtensionContainer;
 import org.gradle.api.plugins.PluginManager;
+import org.gradle.testfixtures.ProjectBuilder;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import org.springframework.gradle.develocity.DevelocityPlugin;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -38,11 +45,26 @@ public class SpringSettingsPluginTests {
 
 	private final PluginManager pluginManager = mock(PluginManager.class);
 
+	private final ExtensionContainer extensions = mock(ExtensionContainer.class);
+
+	private final ProjectDescriptor root = mock(ProjectDescriptor.class);
+
 	private final SpringSettingsPlugin plugin = new SpringSettingsPlugin();
+
+	private SpringConventionsExtension spring;
 
 	@BeforeEach
 	public void setUp() {
+		Project project = ProjectBuilder.builder().build();
+		this.spring = project.getObjects()
+			.newInstance(SpringConventionsExtension.class, project.provider(project::getProjectDir),
+					project.getObjects());
 		when(this.settings.getPluginManager()).thenReturn(this.pluginManager);
+		when(this.settings.getExtensions()).thenReturn(this.extensions);
+		when(this.settings.getProviders()).thenReturn(project.getProviders());
+		when(this.settings.getRootProject()).thenReturn(this.root);
+		when(this.root.getName()).thenReturn("spring-example");
+		when(this.extensions.getByType(SpringConventionsExtension.class)).thenReturn(this.spring);
 	}
 
 	@Test
@@ -50,6 +72,30 @@ public class SpringSettingsPluginTests {
 		this.plugin.apply(this.settings);
 
 		verify(this.pluginManager).apply(DevelocityPlugin.class);
+	}
+
+	@Test
+	public void applyAppliesSpringConventionsSettingsPlugin() {
+		this.plugin.apply(this.settings);
+
+		verify(this.pluginManager).apply(ConventionsSettingsPlugin.class);
+	}
+
+	@Test
+	public void applyDefaultsProjectIdentifierToRootProjectNameAndOrganizationToSpringProjects() {
+		this.plugin.apply(this.settings);
+
+		assertThat(this.spring.getProjectIdentifier().get()).isEqualTo("spring-example");
+		assertThat(this.spring.getGitHub().getOssRepository().get()).isEqualTo("spring-example");
+		assertThat(this.spring.getGitHub().getOrganization().get()).isEqualTo("spring-projects");
+	}
+
+	@Test
+	public void applyWhenExplicitProjectIdentifierThenItWins() {
+		this.plugin.apply(this.settings);
+		this.spring.getProjectIdentifier().set("explicit");
+
+		assertThat(this.spring.getProjectIdentifier().get()).isEqualTo("explicit");
 	}
 
 }
