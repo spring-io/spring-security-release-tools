@@ -32,6 +32,7 @@ repositories {
 dependencies {
 	management platform(project(":dependencies"))
 	implementation "org.jfrog.buildinfo:build-info-extractor-gradle:5.2.0"
+	implementation "io.spring.gradle.conventions:spring-conventions-plugin:0.0.1"
 
 	testImplementation "org.junit.jupiter:junit-jupiter"
 	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
