@@ -58,6 +58,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Send Notification
-        uses: spring-io/spring-security-release-tools/.github/actions/send-notification@cfa97bb0d12f767e411485d32a06357ee583bda8 # v1.1.9
+        uses: spring-io/spring-security-release-tools/.github/actions/send-notification@462e50eb3bf7a09fe232a5890ec8c845508b370f # v1.1.11
         with:
           webhook-url: ${{ secrets.SPRING_SECURITY_CI_GCHAT_WEBHOOK_URL }}
