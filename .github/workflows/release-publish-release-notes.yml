@@ -24,6 +24,6 @@ jobs:
         with:
           ref: ${{ inputs.version }}
       - name: Publish Release Notes
-        uses: spring-io/spring-security-actions/publish-release-notes@5859e53e0b64c4fad9c957dc2f112378055c0cca # 0.0.43
+        uses: spring-io/spring-security-actions/publish-release-notes@b2758b864dc2b8f565fe6ded12f94509777e0e6f # 0.0.45
         with:
           tag: ${{ inputs.version }}
