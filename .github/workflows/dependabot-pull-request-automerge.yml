@@ -16,6 +16,6 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-    uses: spring-io/spring-github-workflows/.github/workflows/spring-merge-dependabot-pr.yml@1880f68cc17ccd199dcb9da873b1bb16bc049b57 # main
+    uses: spring-io/spring-github-workflows/.github/workflows/spring-merge-dependabot-pr.yml@b71b392910730b705eb26ca37213ee8d83475ee7 # main
     with:
       mergeArguments: --auto --rebase
