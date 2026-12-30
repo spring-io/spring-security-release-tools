@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: spring-io/spring-security-actions/pr-build@10270927bb15018923405ae2fdd626d8c2896e5a # 0.0.44
+      - uses: spring-io/spring-security-actions/pr-build@b2758b864dc2b8f565fe6ded12f94509777e0e6f # 0.0.45
         with:
           java-version: '17'
   build-check:
